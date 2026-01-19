@@ -1,0 +1,41 @@
+name: Monorepo CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint and Format
+        run: pnpm run lint
+
+      - name: Build All Workspaces
+        run: pnpm run build
+
+  deploy-frontend:
+    needs: quality-gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Production (S3/Cloudfront)
+        run: echo "Deploying frontend application..."
+
+  deploy-backend:
+    needs: quality-gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Production (K8s/Docker)
+        run: echo "Deploying backend services..."

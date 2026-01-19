@@ -1,0 +1,22 @@
+{
+  "name": "frontend-monorepo-react",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo Escalável para Modernização de Sistemas - TCC Pós-Graduação",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "dev": "pnpm -r dev"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "turbo": "^1.10.0",
+    "eslint": "^8.45.0",
+    "prettier": "^3.0.0"
+  }
+}
